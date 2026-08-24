@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Documentação - Educação Especial NRE Curitiba</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand-area">
+      <!-- Imagens do Brasão e da Logo -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Bras%C3%A3o_do_Paran%C3%A1.svg" alt="Brasão do Paraná" class="header-logo brasao-pr">
+      <img src="https://lh3.googleusercontent.com/d/1CU2-zstt0u0mEeeZpkr2CgkHiXqzfbnq" alt="Logo Educação Especial" class="header-logo logo-setor">
+
+      <div class="brand-text">
+        <div class="brand-small">NÚCLEO REGIONAL DE EDUCAÇÃO</div>
+        <div class="brand-title">Educação Especial</div>
+        <div class="brand-subtitle">NRE Curitiba</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="top-button" onclick="mostrarInicio()">
+        <span class="icon">⌂</span> Início
+      </button>
+      <button class="top-button" onclick="carregarDocumentos()">
+        <span class="icon">↻</span> Atualizar
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="menu-label">PORTAL DE DOCUMENTAÇÃO</div>
+        <div class="menu-title">Educação Especial</div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-section="inicio" onclick="mostrarInicio()">
+          <span class="menu-icon">⌂</span>
+          <span>Início</span>
+        </button>
+
+        <div class="menu-group-title">ATENDIMENTOS</div>
+
+        <button class="menu-item" data-section="PAEE" onclick="abrirCategoria('PAEE')">
+          <span class="menu-icon">🎓</span>
+          <span>PAEE</span>
+          <span class="menu-count" id="count-PAEE">0</span>
+        </button>
+
+        <button class="menu-item" data-section="PAC" onclick="abrirCategoria('PAC')">
+          <span class="menu-icon">🗣️</span>
+          <span>PAC</span>
+          <span class="menu-count" id="count-PAC">0</span>
+        </button>
+
+        <button class="menu-item" data-section="AEE Integral" onclick="abrirCategoria('AEE Integral')">
+          <span class="menu-icon">🧩</span>
+          <span>AEE Integral</span>
+          <span class="menu-count" id="count-AEE-I">0</span>
+        </button>
+
+        <button class="menu-item" data-section="SRM Multi" onclick="abrirCategoria('SRM Multi')">
+          <span class="menu-icon">🏫</span>
+          <span>SRM Multi</span>
+          <span class="menu-count" id="count-SRM-MULTI">0</span>
+        </button>
+
+        <button class="menu-item" data-section="SRM AHSD" onclick="abrirCategoria('SRM AHSD')">
+          <span class="menu-icon">⭐</span>
+          <span>SRM AHSD</span>
+          <span class="menu-count" id="count-SRM-AHSD">0</span>
+        </button>
+
+        <button class="menu-item" data-section="CAEE DV" onclick="abrirCategoria('CAEE DV')">
+          <span class="menu-icon">👁️</span>
+          <span>CAEE DV</span>
+          <span class="menu-count" id="count-CAEE-DV">0</span>
+        </button>
+
+        <div class="menu-group-title">SERVIÇOS ESPECIALIZADOS</div>
+
+        <button class="menu-item" data-section="SAREH Domiciliar" onclick="abrirCategoria('SAREH Domiciliar')">
+          <span class="menu-icon">🏡</span>
+          <span>SAREH Domiciliar</span>
+          <span class="menu-count" id="count-SAREH-DOMICILIAR">0</span>
+        </button>
+
+        <button class="menu-item" data-section="SAREH Hospitalar" onclick="abrirCategoria('SAREH Hospitalar')">
+          <span class="menu-icon">🏥</span>
+          <span>SAREH Hospitalar</span>
+          <span class="menu-count" id="count-SAREH-HOSPITALAR">0</span>
+        </button>
+
+        <button class="menu-item" data-section="TILS" onclick="abrirCategoria('TILS')">
+          <span class="menu-icon">🤟</span>
+          <span>TILS</span>
+          <span class="menu-count" id="count-TILS">0</span>
+        </button>
+
+        <button class="menu-item" data-section="Escolas Especializadas" onclick="abrirCategoria('Escolas Especializadas')">
+          <span class="menu-icon">🏢</span>
+          <span>Escolas Especializadas</span>
+          <span class="menu-count" id="count-EE">0</span>
+        </button>
+
+        <button class="menu-item" data-section="Escolas Especializadas - II Seminário" onclick="abrirCategoria('Escolas Especializadas - II Seminário')">
+          <span class="menu-icon">🎤</span>
+          <span>Escolas Especializadas - II Seminário</span>
+          <span class="menu-count" id="count-EE-SEMINARIO">0</span>
+        </button>
+
+        <div class="menu-group-title">ACERVO</div>
+
+        <button class="menu-item" data-section="Legislação" onclick="abrirCategoria('Legislação')">
+          <span class="menu-icon">⚖️</span>
+          <span>Legislação</span>
+        </button>
+
+        <button class="menu-item" data-section="Formações" onclick="abrirCategoria('Formações')">
+          <span class="menu-icon">📚</span>
+          <span>Formações</span>
+        </button>
+
+        <button class="menu-item" data-section="Outros documentos" onclick="abrirCategoria('Outros documentos')">
+          <span class="menu-icon">📁</span>
+          <span>Outros documentos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-line"></div>
+        <strong>NRE Curitiba</strong>
+        <span>Setor de Educação Especial</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section id="home-section" class="page-section">
+
+        <div class="hero">
+          <div class="hero-content">
+            <div class="breadcrumb">NRE CURITIBA / EDUCAÇÃO ESPECIAL</div>
+            <h1>Portal de Documentação</h1>
+            <p>
+              Acesso centralizado às orientações, legislações, materiais e documentos do Setor de Educação Especial.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <div>
+              <span class="stat-number" id="total-documentos">0</span>
+              <span class="stat-label">Documentos disponíveis</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div>
+              <span class="stat-number" id="total-categorias">0</span>
+              <span class="stat-label">Áreas de documentação</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🕒</div>
+            <div>
+              <span class="stat-number" id="ultima-atualizacao">—</span>
+              <span class="stat-label">Última atualização</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ACESSO RÁPIDO</span>
+            <h2>Documentação por demanda</h2>
+            <p>Selecione uma área para consultar seus documentos.</p>
+          </div>
+        </div>
+
+        <div class="category-grid" id="category-grid">
+
+          <div class="category-card" onclick="abrirCategoria('PAEE')">
+            <div class="category-icon">🎓</div>
+            <span class="category-total" id="card-total-PAEE">0 docs</span>
+            <h3>PAEE</h3>
+            <p>Professor de Apoio Educacional Especializado</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Leila Roberta Bonatto</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2347</div>
+            </div>
+          </div>
+
+          <div class="category-card red" onclick="abrirCategoria('PAC')">
+            <div class="category-icon">🗣️</div>
+            <span class="category-total" id="card-total-PAC">0 docs</span>
+            <h3>PAC</h3>
+            <p>Professor de Apoio à Comunicação Alternativa</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Elaine K. de Oliveira</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2459</div>
+            </div>
+          </div>
+
+          <div class="category-card green" onclick="abrirCategoria('AEE Integral')">
+            <div class="category-icon">🧩</div>
+            <span class="category-total" id="card-total-AEE Integral">0 docs</span>
+            <h3>AEE Integral</h3>
+            <p>Atendimento Educacional Especializado</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Maria Tereza Cordeiro Lins</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card purple" onclick="abrirCategoria('SRM Multi')">
+            <div class="category-icon">🏫</div>
+            <span class="category-total" id="card-total-SRM Multi">0 docs</span>
+            <h3>SRM Multi</h3>
+            <p>Sala de Recursos Multifuncionais</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Maria Tereza Cordeiro Lins</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card orange" onclick="abrirCategoria('SRM AHSD')">
+            <div class="category-icon">⭐</div>
+            <span class="category-total" id="card-total-SRM AHSD">0 docs</span>
+            <h3>SRM AHSD</h3>
+            <p>Altas Habilidades / Superdotação</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Roberta Bonfim Klein de Azevedo</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card green" onclick="abrirCategoria('CAEE DV')">
+            <div class="category-icon">👁️</div>
+            <span class="category-total" id="card-total-CAEE DV">0 docs</span>
+            <h3>CAEE DV</h3>
+            <p>Deficiência Visual</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Maria Tereza Cordeiro Lins</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card" onclick="abrirCategoria('SAREH Domiciliar')">
+            <div class="category-icon">🏡</div>
+            <span class="category-total" id="card-total-SAREH Domiciliar">0 docs</span>
+            <h3>SAREH Domiciliar</h3>
+            <p>Atendimento Escolar Hospitalar e Domiciliar</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Vanessa Kott</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card red" onclick="abrirCategoria('SAREH Hospitalar')">
+            <div class="category-icon">🏥</div>
+            <span class="category-total" id="card-total-SAREH Hospitalar">0 docs</span>
+            <h3>SAREH Hospitalar</h3>
+            <p>Atendimento escolar em ambiente hospitalar</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Vanessa Kott</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card purple" onclick="abrirCategoria('TILS')">
+            <div class="category-icon">🤟</div>
+            <span class="category-total" id="card-total-TILS">0 docs</span>
+            <h3>TILS</h3>
+            <p>Tradutores e Intérpretes de Libras</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Maria Tereza Cordeiro Lins</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2320</div>
+            </div>
+          </div>
+
+          <div class="category-card orange" onclick="abrirCategoria('Escolas Especializadas')">
+            <div class="category-icon">🏢</div>
+            <span class="category-total" id="card-total-Escolas Especializadas">0 docs</span>
+            <h3>Escolas Especializadas</h3>
+            <p>Atendimento às instituições especializadas</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Elaine K. de Oliveira</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2459</div>
+            </div>
+          </div>
+
+          <div class="category-card purple" onclick="abrirCategoria('Escolas Especializadas - II Seminário')">
+            <div class="category-icon">🎤</div>
+            <span class="category-total" id="card-total-Escolas Especializadas - II Seminário">0 docs</span>
+            <h3>Escolas Especializadas - II Seminário</h3>
+            <p>Materiais e orientações do II Seminário</p>
+            <div class="tecnica-responsavel">
+              <div class="tecnica-titulo">Técnica responsável</div>
+              <div class="tecnica-nome">Elaine K. de Oliveira</div>
+              <div class="tecnica-telefone">☎ (41) 3326-2459</div>
+            </div>
+          </div>
+
+          <div class="category-card red" onclick="abrirCategoria('Legislação')">
+            <div class="category-icon">⚖️</div>
+            <span class="category-total" id="card-total-Legislação">0 docs</span>
+            <h3>Legislação</h3>
+            <p>Leis, decretos, resoluções e instruções</p>
+          </div>
+
+          <div class="category-card green" onclick="abrirCategoria('Formações')">
+            <div class="category-icon">📚</div>
+            <span class="category-total" id="card-total-Formações">0 docs</span>
+            <h3>Formações</h3>
+            <p>Materiais, apresentações e orientações</p>
+          </div>
+
+          <div class="category-card" onclick="abrirCategoria('Outros documentos')">
+            <div class="category-icon">📁</div>
+            <span class="category-total" id="card-total-Outros documentos">0 docs</span>
+            <h3>Outros documentos</h3>
+            <p>Documentos gerais do setor</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section id="documents-section" class="page-section hidden">
+        <div class="page-header">
+          <div>
+            <div class="breadcrumb" id="page-breadcrumb">EDUCAÇÃO ESPECIAL</div>
+            <h1 id="page-title">Documentos</h1>
+            <p id="page-description">Consulte os documentos disponíveis.</p>
+          </div>
+          <button class="back-button" onclick="mostrarInicio()">← Voltar</button>
+        </div>
+
+        <div class="category-toolbar">
+          <div class="local-search">
+            <span>⌕</span>
+            <input id="local-search" type="text" placeholder="Pesquisar nesta categoria..." oninput="pesquisaLocal()">
+          </div>
+
+          <select id="sort-select" onchange="ordenarDocumentos()">
+            <option value="nome">Ordenar por nome</option>
+            <option value="recente">Mais recentes</option>
+            <option value="antigo">Mais antigos</option>
+          </select>
+        </div>
+
+        <div id="documents-list" class="documents-list"></div>
+      </section>
+
+      <div id="loading" class="loading-overlay hidden">
+        <div class="loader-box">
+          <div class="spinner"></div>
+          <strong>Carregando documentos</strong>
+          <span>Consultando o acervo do Drive...</span>
+        </div>
+      </div>
+
+      <div id="error-message" class="error-box hidden">
+        <div class="error-icon">⚠️</div>
+        <div>
+          <strong>Não foi possível carregar os documentos.</strong>
+          <p id="error-text">Verifique se o seu Google Apps Script está publicado para "Qualquer pessoa".</p>
+          <button onclick="carregarDocumentos()">Tentar novamente</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Rua Salvador Ferrante, 1610 - Boqueirão</strong>
+      <span>81.670-390 - Curitiba - PR</span>
+      <span>(41) 3277-7350</span>
+      <span>Horário de atendimento: de segunda a sexta-feira, das 8h às 18h</span>
+      <span>Setor de Educação Especial</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
